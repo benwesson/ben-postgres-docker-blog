@@ -1,0 +1,27 @@
+# Use an existing image as a base
+FROM node:24
+FROM postgres:16
+
+# Set the working directory
+WORKDIR /app
+
+# Copy dependency definitions
+COPY package.json package-lock.json ./
+
+# Install dependencies (reproducible)
+RUN npm install
+
+# Copy source code
+COPY . .
+
+# Generate Prisma client
+RUN npx prisma generate
+
+# Next.js dev server port
+EXPOSE 3000
+
+# Postgres default port
+EXPOSE 5432
+
+# Command to run the application (dev)
+CMD ["npm", "run", "dev"]

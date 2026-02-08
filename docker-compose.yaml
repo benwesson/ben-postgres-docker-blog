@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16 # Use a specific, recent version of the Postgres image
+    restart: always
+    environment:
+      POSTGRES_USER: myuser # The PostgreSQL user (change as needed)
+      POSTGRES_PASSWORD: mypassword # The password for the user (change as needed)
+      POSTGRES_DB: mydatabase # The default database to create (change as needed)
+    ports:
+      - "5432:5432" # Maps host port 5432 to container port 5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data # Persists data to a named volume
+
+volumes:
+  pgdata:
